@@ -1,0 +1,13 @@
+name: dhcp
+services:
+  dhcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - INTERFACE=eth0
+      - DHCP_RANGE=192.168.10.2,192.168.10.100,12h
+      - GATEWAY=192.168.10.1
+      - DNS_SERVERS=8.8.8.8,8.8.4.4
+    cap_add:
+      - NET_ADMIN
